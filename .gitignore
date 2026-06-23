@@ -1,3 +1,41 @@
-*.parquet 
-__pycache__/ 
-.ipynb_checkpoints/ 
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+
+# Jupyter
+.ipynb_checkpoints/
+
+# Spark Output Files
+*.parquet
+
+# Environment Files
+.env
+venv/
+.venv/
+
+# IDE Files
+.vscode/
+.idea/
+
+# Logs
+logs/
+*.log
+
+# Airflow
+airflow.db
+airflow-webserver.pid
+
+# Spark Temporary Files
+metastore_db/
+spark-warehouse/
+
+# Data Folders (large datasets)
+data/raw/
+data/bronze/
+data/silver/
+data/gold/
+
+# Docker
+*.tar

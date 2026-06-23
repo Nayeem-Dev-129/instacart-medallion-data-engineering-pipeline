@@ -1,54 +1,114 @@
-# 🛒 E-Commerce Data Engineering Pipeline (Medallion Architecture)
+# 🚀 Instacart Data Engineering Pipeline using PySpark & Airflow
 
 ## 📌 Project Overview
 
-This project implements a complete **Data Engineering pipeline** using the **Medallion Architecture (Bronze → Silver → Gold)** in Databricks.
+Built an end-to-end Data Engineering pipeline processing over **32.4 million order-product records and 3.4 million orders** using **PySpark, Apache Airflow, and Docker** following the **Medallion Architecture (Bronze → Silver → Gold)**.
 
-The goal is to transform raw e-commerce data into meaningful business insights using PySpark.
+The pipeline ingests raw Instacart grocery shopping data, performs large-scale data cleaning and transformations, creates analytical dimension and fact tables, executes automated data quality checks, and generates business insights for downstream analytics.
+
+---
+
+## 📈 Project Highlights
+
+- Processed **32.4+ Million Order-Product Records**
+- Processed **3.4+ Million Orders**
+- Built **Bronze → Silver → Gold Medallion Architecture**
+- Automated using **Apache Airflow**
+- Implemented **Parquet Storage**
+- Added **Data Quality Validation Framework**
+- Containerized using **Docker**
 
 ---
 
 ## 🎯 Problem Statement
 
-E-commerce platforms generate large volumes of raw data (orders, products, users).
-This data is not directly usable for analysis.
+E-commerce platforms generate massive amounts of raw transactional data from customers, products, and orders. This data is often inconsistent, incomplete, and not directly suitable for analytical reporting.
 
-👉 This project:
+👉This project addresses these challenges by:
 
-* Cleans and processes raw data
-* Builds structured datasets
-* Generates business insights
+*Ingesting raw data into a scalable data lake architecture
+*Cleaning and standardizing datasets
+*Building analytics-ready data models
+*Performing automated data quality validation
+*Generating actionable business insights
 
 ---
 
 ## 🏗️ Architecture
 
-Bronze → Silver → Gold
+### Medallion Architecture
 
-* **Bronze Layer**: Raw data ingestion (CSV → Parquet)
-* **Silver Layer**: Data cleaning, joins, transformations
-* **Gold Layer**: Aggregations and business insights
+```text
+Raw CSV Files
+      │
+      ▼
+ Bronze Layer
+(Data Ingestion)
+      │
+      ▼
+ Silver Layer
+(Data Cleaning & Transformation)
+      │
+      ▼
+ Gold Dimension Tables
+      │
+      ▼
+ Gold Fact Table
+      │
+      ▼
+ Data Quality Checks
+      │
+      ▼
+ Business Analytics
+```
 
 ---
 
 ## ⚙️ Tech Stack
 
-* **Databricks (Serverless)**
-* **PySpark**
-* **Parquet Format**
-* **Unity Catalog (Volumes)**
+| Category | Technology |
+|-----------|-----------|
+| Language | Python |
+| Data Processing | PySpark |
+| Storage Layer | Parquet |
+| Workflow Orchestration | Apache Airflow |
+| Containerization | Docker |
+| Version Control | Git & GitHub |
+| Dataset | Instacart Market Basket Analysis |
 
 ---
 
 ## 📥 Dataset
 
-The dataset used in this project is sourced from Kaggle (Instacart Market Basket Analysis).
+**Dataset:** Instacart Market Basket Analysis
 
-- Full dataset is not included due to size
-- Sample dataset is available in `data/sample/`
+### Files Used
 
-Dataset link:
+- orders.csv
+- order_products.csv
+- products.csv
+- aisles.csv
+- departments.csv
+
+### Dataset Statistics
+
+- 32.4+ Million Order-Product Records
+- 3.4+ Million Orders
+- 49K+ Products
+- 134 Aisles
+- 21 Departments
+
+### Dataset Source
+
+Full dataset is not included due to size limitations.
+
+A small sample dataset is provided for testing.
+
+#### Original Dataset:
+
 https://www.kaggle.com/datasets/psparks/instacart-market-basket-analysis
+
+---
 
 
 ## 📂 Project Structure
@@ -56,13 +116,20 @@ https://www.kaggle.com/datasets/psparks/instacart-market-basket-analysis
 The project follows a structured layout separating notebooks and visualization outputs:
   
 ```
-ecommerce-data-engineering-project/
+instacart-medallion-data-pipeline/
 │
-├── notebooks/
+├── airflow/
+│   └── dags/
+│       └── instacart_medallion_pipeline_dag.py
+│
+├── src/
 │   ├── 01_bronze_ingestion.py
 │   ├── 02_silver_transformations.py
-│   └── 03_gold_aggregations.py
-│
+│   ├── 03_gold_dimensions.py
+│   ├── 04_gold_fact_table.py
+|   ├── 05_data_quality_checks.py
+│   └── 06_business_insights.py
+│   
 ├── data/
 │   └── sample/
 │       ├── orders_sample.csv
@@ -72,6 +139,8 @@ ecommerce-data-engineering-project/
 │       └── departments_sample.csv
 │
 ├── output_screenshots/
+|   ├── airflow_dag.png
+|   |
 │   ├── top_products/
 │   │   ├── chart.png
 │   │   └── table.png
@@ -102,6 +171,10 @@ ecommerce-data-engineering-project/
 │       ├── chart.png
 │       └── table.png
 │
+├── docker/
+│   ├── Dockerfile
+│   └── docker-compose.yml
+|
 ├── requirements.txt
 ├── .gitignore
 └── README.md
@@ -112,31 +185,140 @@ ecommerce-data-engineering-project/
 
 ### 🥉 Bronze Layer
 
-* Ingest raw CSV data
-* Store as Parquet
-* No transformations
+#### Purpose
 
-### 🥈 Silver Layer
+- Ingest raw CSV files
+- Preserve source data
+- Convert data into Parquet format
 
-* Data cleaning (handled invalid values like *"Blunted", "Red"*)
-* Data type corrections
-* Joins across datasets
-* Final cleaned dataset
+#### Activities
 
-### 🥇 Gold Layer
+- Schema inference
+- Raw data loading
+- Parquet storage
 
-* Business-level aggregations:
+#### Output
 
-  * Top Products
-  * Department Sales
-  * Aisle Sales
-  * Orders by Day
-  * Orders by Hour
-  * Reorder Analysis
+- Bronze Orders
+- Bronze Products
+- Bronze Departments
+- Bronze Aisles
+- Bronze Order Products
 
 ---
 
-## 📊 Key Insights
+### 🥈 Silver Layer
+
+#### Purpose
+
+Transform raw datasets into clean, reliable, analytics-ready datasets.
+
+#### Activities
+
+- Data cleaning
+- Null handling
+- Duplicate removal
+- Data type corrections
+- Dataset joins
+- Standardization
+
+#### Real-world Data Issues Resolved
+
+- Invalid values
+- Data inconsistencies
+- Schema mismatches
+- Missing records
+
+#### Output
+
+- Cleaned transactional dataset
+
+---
+
+### 🥇 Gold Layer
+
+#### Purpose
+
+Create dimensional models and business-ready datasets.
+
+### Dimension Tables
+
+- Dim Order
+- Dim Product
+- Dim Department
+- Dim Aisle
+
+### Fact Table
+
+- Fact Order Details
+
+### Business Metrics Generated
+
+- Product Orders
+- Department Performance
+- Aisle Performance
+- Reorder Statistics
+- Customer Ordering Patterns
+
+---
+
+## ✅ Data Quality Checks
+
+Implemented automated validation checks to ensure data reliability.
+
+### Checks Performed
+
+- Null Value Validation
+- Duplicate Record Validation
+- Record Count Validation
+- Primary Key Validation
+- Referential Integrity Checks
+
+### Benefits
+
+- Improved data trustworthiness
+- Early detection of pipeline issues
+- Reliable downstream analytics
+
+---
+
+## 🌬️ Apache Airflow Orchestration
+
+The pipeline is orchestrated using Apache Airflow through the DAG:
+
+`instacart_medallion_pipeline`
+
+### Airflow DAG
+
+![Airflow DAG](output_screenshots/airflow_dag.png)
+
+### DAG Flow
+
+```text
+Bronze Layer
+      ↓
+Silver Layer
+      ↓
+Gold Dimension Layer
+      ↓
+Gold Fact Layer
+      ↓
+Data Quality Checks Layer
+      ↓
+Business Insights Layer
+```
+
+### Features
+
+- Workflow Scheduling
+- Task Dependency Management
+- Failure Monitoring
+- Pipeline Logging
+- Automated Execution
+
+---
+
+## 📊 Business Insights Generated
 
 ---
 
@@ -204,13 +386,30 @@ Represents products that are commonly purchased for the first time, helping iden
 
 ---
 
+## 💡 Key Engineering Concepts Demonstrated
 
-## 💡 Key Learnings
+- ETL Pipeline Development
+- Medallion Architecture
+- Parquet Storage Implementation
+- PySpark Transformations
+- Workflow Orchestration using Apache Airflow
+- Docker-Based Deployment
+- Data Quality Monitoring
+- Fact & Dimension Modeling
+- Large-Scale Data Processing
+- Business Insights Generation
 
-* Built end-to-end data pipeline using Medallion Architecture
-* Handled real-world dirty data issues
-* Implemented scalable transformations using PySpark
-* Created business insights from raw data
+---
+
+## 🚀 Future Enhancements
+
+- Real-Time Streaming using Apache Kafka
+- Planning to migrate the Bronze, Silver, and Gold layers to Delta Lake
+- Cloud Deployment on AWS
+- CI/CD Integration
+- Data Catalog Integration
+- Automated Unit Testing
+- Power BI Dashboard Integration
 
 ---
 
@@ -223,3 +422,6 @@ This project demonstrates how raw data can be transformed into actionable insigh
 ## 👤 Author
 
 **Mohammed Nayeem Uddin**
+Aspiring Data Engineer
+
+**Skills:** SQL | Python | PySpark | Apache Airflow | Docker | Databricks | Power BI | Git

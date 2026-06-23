@@ -1,4 +1,4 @@
-# 🚀 Instacart Data Engineering Pipeline using PySpark & Airflow
+# 🚀 Instacart Medallion Data Engineering Pipeline using PySpark & Airflow
 
 ## 📌 Project Overview
 
